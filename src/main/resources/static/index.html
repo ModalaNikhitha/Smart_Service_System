@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Service Desk</title><link rel="stylesheet" href="/styles.css"></head>
+<body><div class="app-shell">
+<header><div><span class="eyebrow">IT OPERATIONS</span><h1>Smart Service Desk</h1><p>Report, assign and resolve support issues.</p></div>
+<div class="user-area"><span id="whoami">Not signed in</span><button id="logoutBtn" class="secondary hidden">Sign out</button></div></header>
+<main>
+<section id="loginPanel" class="panel login-panel"><h2>Welcome back</h2><p>Sign in using one of the demo accounts in the README.</p>
+<form id="loginForm"><label>Username<input id="username" required value="employee"></label><label>Password<input id="password" type="password" required value="Employee@123"></label><button>Sign in</button><p id="loginError" class="error"></p></form></section>
+<section id="workspace" class="hidden">
+<div class="stats"><article><span>Total tickets</span><strong id="totalCount">0</strong></article><article><span>Open / assigned</span><strong id="openCount">0</strong></article><article><span>Resolved</span><strong id="resolvedCount">0</strong></article></div>
+<div class="layout"><section class="panel" id="createPanel"><h2>Raise a ticket</h2><form id="ticketForm"><label>Issue title<input id="title" maxlength="140" required placeholder="e.g. Laptop cannot connect to Wi-Fi"></label><label>Description<textarea id="description" maxlength="2000" required placeholder="Describe the issue..."></textarea></label><label>Priority<select id="priority"><option>LOW</option><option selected>MEDIUM</option><option>HIGH</option><option>CRITICAL</option></select></label><button>Create ticket</button><p id="ticketMessage" class="success"></p></form></section>
+<section class="panel tickets-panel"><div class="section-heading"><div><h2>Tickets</h2><p class="muted">Your current service desk queue</p></div><button id="refreshBtn" class="secondary">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Issue</th><th>Priority</th><th>Status</th><th>Created by</th><th>Assigned to</th><th>Actions</th></tr></thead><tbody id="ticketRows"></tbody></table></div><p id="emptyState" class="muted hidden">No tickets found.</p></section></div>
+</section></main><footer>Smart Service Desk · Java + Spring Boot + MySQL/H2</footer></div><script src="/app.js"></script></body></html>
